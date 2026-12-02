@@ -1,0 +1,58 @@
+# BlackBird Launcher
+
+A search-first application launcher for KDE Plasma 6, made for Moissanite.
+
+It starts from [FairyWren App Menu](https://gitlab.com/FreshDoctor/fairywren-app-menu) by FreshDoctor (GPL-3.0-or-later), itself based on [Tahoe Launcher](https://github.com/EliverLara/TahoeLauncher). The way its window is opened as a Plasma dialog of its own and its Kicker models come from there, and `ActionMenu.qml` and `tools.js` are its files. The custom actions follow the idea of [kMenu](https://github.com/51n7/kMenu) by 51n7 (text, icon and command); none of its code is used. License: GPL-3.0-or-later.
+
+## Features
+
+- **Search** (KRunner, through Milou) in groups: applications, files and folders, settings and actions, then the other runners. Apps that match by name come first, then those that match by keyword; the most used win ties. If any app matches by name, keyword-only matches just fill the group up to 5.
+- **Favorites** shared with the other launchers: drag to reorder, or drag an app onto them. The context menu does the same.
+- **Most used apps**, by frecency, without the favorites.
+- **Pin to Task Manager** from an app's context menu, and unpin from there too. It works with any task manager in the same panel that takes launchers (Plasma's own, Fancy Tasks NG and the like), not just the ones Kicker knows.
+- **Folders**: your own list, plus the places you added to Dolphin.
+- **Quick actions**: any number, each with its text, icon and action (a built-in one or any command), in line with the session controls.
+- **Favorites and session bar** on the left or at the bottom.
+- **Position**: aligned with the launcher icon, or at the bottom center of the screen.
+- All colors come from the color scheme and change with it. Secondary text is kept at 4.5:1 or more, as far as the scheme's own text color allows.
+
+## Install
+
+```bash
+kpackagetool6 -t Plasma/Applet -i BlackBird-Launcher
+```
+
+To update, use `-u` instead of `-i`, then restart Plasma (it caches QML): `systemctl --user restart plasma-plasmashell`.
+
+Then right-click the launcher in the panel → **Show Alternatives…** → **BlackBird Launcher**.
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| Any character | Searches, wherever the focus is |
+| ↑ ↓, Page Up/Down | Move (← → too in the grid and in the bottom bar) |
+| Tab, Shift+Tab | Next or previous column; next or previous group during a search |
+| F6, Shift+F6 | Next or previous column, during a search too |
+| Enter | Open |
+| Menu, Shift+F10 | Context menu |
+| Ctrl+1…9 | Open that favorite |
+| Esc | Clear the search, then close |
+
+## Notes
+
+- **Custom commands** run with `sh` from your home folder, in a systemd scope of their own when possible, so they survive a Plasma restart.
+- **Switch Theme** goes between a light and a dark color scheme, and saves the one it leaves, so schemes made by Matugen come back. To run Matugen itself, use a custom command.
+- **With a different number of quick actions and session controls**, both blocks take the space of the longer one, so the dividers and the first rows stay in line. This can be turned off.
+
+## Development
+
+```bash
+node tests/test_logic.js
+```
+
+```bash
+sh translate/build.sh
+```
+
+Sizes are only in `contents/ui/lib/Metrics.qml`. A new key in `contents/config/main.xml` also has to be added to `contents/ui/ConfigPage.qml`.

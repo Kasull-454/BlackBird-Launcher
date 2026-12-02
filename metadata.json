@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            { "Name": "Omar Cavaleri" },
+            { "Name": "FreshDoctor (FairyWren App Menu)" }
+        ],
+        "Category": "Application Launchers",
+        "Description": "A search-first application launcher with favorites, folders and custom quick actions",
+        "Description[it]": "Un lanciatore che parte dalla ricerca, con preferiti, cartelle e azioni rapide personalizzabili",
+        "Icon": "start-here-kde-symbolic",
+        "Id": "org.moissanite.blackbird.launcher",
+        "License": "GPL-3.0-or-later",
+        "Name": "BlackBird Launcher",
+        "Version": "0.1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": ["org.kde.plasma.launchermenu"]
+}

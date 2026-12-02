@@ -1,0 +1,351 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: org.moissanite.blackbird.launcher\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Custom command"
+msgstr "Comando personalizzato"
+
+msgid "Settings"
+msgstr "Impostazioni"
+
+msgid "Screenshot"
+msgstr "Screenshot"
+
+msgid "Do Not Disturb"
+msgstr "Non disturbare"
+
+msgid "Switch Theme"
+msgstr "Cambia tema"
+
+msgid "Clipboard"
+msgstr "Appunti"
+
+msgid "Lock"
+msgstr "Blocca"
+
+msgid "Sleep"
+msgstr "Sospendi"
+
+msgid "Log Out"
+msgstr "Esci"
+
+msgid "Restart"
+msgstr "Riavvia"
+
+msgid "Shut Down"
+msgstr "Spegni"
+
+msgid "Remove from Favorites"
+msgstr "Rimuovi dai preferiti"
+
+msgid "Add to Favorites"
+msgstr "Aggiungi ai preferiti"
+
+msgid "On All Activities"
+msgstr "In tutte le attività"
+
+msgid "On the Current Activity"
+msgstr "Nell'attività attuale"
+
+msgid "Show in Favorites"
+msgstr "Mostra nei preferiti"
+
+msgid "General"
+msgstr "Generale"
+
+msgid "Quick Actions"
+msgstr "Azioni rapide"
+
+msgid "Folders"
+msgstr "Cartelle"
+
+msgid "Most used"
+msgstr "Più usate"
+
+msgctxt "How the most used apps are sorted, and how many they are"
+msgid "frecency · %1"
+msgstr "frecency · %1"
+
+msgid "All apps · A–Z"
+msgstr "Tutte le app · A–Z"
+
+msgid "often used"
+msgstr "usata spesso"
+
+msgctxt "%1 is the path of a file"
+msgid "%1 · recently opened"
+msgstr "%1 · aperto di recente"
+
+msgid "Session action"
+msgstr "Azione di sessione"
+
+msgctxt "Title of a group of search results and how many they are"
+msgid "%1 · %2"
+msgstr "%1 · %2"
+
+msgid "Applications"
+msgstr "Applicazioni"
+
+msgid "Files and folders"
+msgstr "File e cartelle"
+
+msgid "Settings and actions"
+msgstr "Impostazioni e azioni"
+
+msgid "Search results"
+msgstr "Risultati della ricerca"
+
+msgctxt "@info:status"
+msgid "No matches"
+msgstr "Nessun risultato"
+
+msgid "These are the entries at the bottom of the second column. Leave the text empty to use the standard one. Commands run with sh, so pipes and && work."
+msgstr "Sono le voci in fondo alla seconda colonna. Lascia vuoto il testo per usare quello standard. I comandi sono eseguiti con sh, quindi pipe e && funzionano."
+
+msgid "There are %1 quick actions and %2 session controls: with the same number of both, every action lines up with a control."
+msgstr "Ci sono %1 azioni rapide e %2 controlli di sessione: se sono in numero uguale, ogni azione è in linea con un controllo."
+
+msgid "Text"
+msgstr "Testo"
+
+msgid "Action"
+msgstr "Azione"
+
+msgid "Command, for example: konsole -e btop"
+msgstr "Comando, per esempio: konsole -e btop"
+
+msgid "Command"
+msgstr "Comando"
+
+msgid "Try"
+msgstr "Prova"
+
+msgid "Runs the command now"
+msgstr "Esegue subito il comando"
+
+msgid "Add Action"
+msgstr "Aggiungi azione"
+
+msgid "Restore Defaults"
+msgstr "Ripristina predefinite"
+
+msgid "Line up with the session controls, when the bar is on the left"
+msgstr "Allinea ai controlli di sessione, quando la barra è a sinistra"
+
+msgid "Light color scheme:"
+msgstr "Schema di colori chiaro:"
+
+msgid "Dark color scheme:"
+msgstr "Schema di colori scuro:"
+
+msgid "\"Switch Theme\" goes from one to the other, and remembers the scheme in use when it leaves it. To do something else, like running Matugen, use a custom command."
+msgstr "«Cambia tema» passa da uno all'altro e, quando ne lascia uno, ricorda lo schema in uso. Per fare altro, per esempio avviare Matugen, usa un comando personalizzato."
+
+msgctxt "The home folder"
+msgid "Home"
+msgstr "Home"
+
+msgid "Documents"
+msgstr "Documenti"
+
+msgid "Downloads"
+msgstr "Download"
+
+msgid "Pictures"
+msgstr "Immagini"
+
+msgid "Name"
+msgstr "Nome"
+
+msgid "Add Folder…"
+msgstr "Aggiungi cartella…"
+
+msgid "Also show the places I added to Dolphin"
+msgstr "Mostra anche le risorse che ho aggiunto a Dolphin"
+
+msgid "Panel icon:"
+msgstr "Icona nel pannello:"
+
+msgid "Position and size"
+msgstr "Posizione e dimensioni"
+
+msgid "Open the menu:"
+msgstr "Apri il menu:"
+
+msgid "Aligned with the launcher icon"
+msgstr "Allineato all'icona del lanciatore"
+
+msgid "At the bottom center of the screen"
+msgstr "In basso al centro dello schermo"
+
+msgid "Favorites and session bar:"
+msgstr "Barra di preferiti e sessione:"
+
+msgid "On the left"
+msgstr "A sinistra"
+
+msgid "At the bottom"
+msgstr "In basso"
+
+msgid "Size:"
+msgstr "Dimensioni:"
+
+msgid "Width"
+msgstr "Larghezza"
+
+msgid "Height"
+msgstr "Altezza"
+
+msgid "Logo"
+msgstr "Logo"
+
+msgid "Logo:"
+msgstr "Logo:"
+
+msgid "Logo size:"
+msgstr "Dimensione del logo:"
+
+msgid "52 × 44, as wide as the bar"
+msgstr "52 × 44, largo quanto la barra"
+
+msgid "48 × 48, square"
+msgstr "48 × 48, quadrato"
+
+msgid "Command on click:"
+msgstr "Comando al clic:"
+
+msgid "Nothing"
+msgstr "Nessuno"
+
+msgid "Contents"
+msgstr "Contenuti"
+
+msgid "Most used apps:"
+msgstr "App più usate:"
+
+msgctxt "No most used apps"
+msgid "None"
+msgstr "Nessuna"
+
+msgid "Show again the hidden app"
+msgid_plural "Show again the %1 hidden apps"
+msgstr[0] "Mostra di nuovo l'app nascosta"
+msgstr[1] "Mostra di nuovo le %1 app nascoste"
+
+msgid "Show apps as:"
+msgstr "Mostra le app come:"
+
+msgid "List"
+msgstr "Elenco"
+
+msgid "Grid"
+msgstr "Griglia"
+
+msgid "Folders and actions column:"
+msgstr "Colonna di cartelle e azioni:"
+
+msgid "Shown"
+msgstr "Mostrata"
+
+msgid "Collapsed"
+msgstr "Compressa"
+
+msgid "Hidden"
+msgstr "Nascosta"
+
+msgid "Session controls:"
+msgstr "Controlli di sessione:"
+
+msgid "Search:"
+msgstr "Ricerca:"
+
+msgid "Choose What to Search…"
+msgstr "Scegli cosa cercare…"
+
+msgid "Choose icon"
+msgstr "Scegli l'icona"
+
+msgid "Move up"
+msgstr "Sposta su"
+
+msgid "Move down"
+msgstr "Sposta giù"
+
+msgid "Remove"
+msgstr "Rimuovi"
+
+msgid "Unpin from Task Manager"
+msgstr "Rimuovi dal gestore applicazioni"
+
+msgid "Pin to Task Manager"
+msgstr "Appunta al gestore applicazioni"
+
+msgid "Edit Applications…"
+msgstr "Modifica applicazioni…"
+
+msgid "Move Left"
+msgstr "Sposta a sinistra"
+
+msgid "Move Up"
+msgstr "Sposta in alto"
+
+msgid "Move Right"
+msgstr "Sposta a destra"
+
+msgid "Move Down"
+msgstr "Sposta in basso"
+
+msgid "Show in \"Most Used\""
+msgstr "Mostra in «Più usate»"
+
+msgid "Hide from \"Most Used\""
+msgstr "Nascondi da «Più usate»"
+
+msgid "About This System"
+msgstr "Informazioni sul sistema"
+
+msgid "Search apps, files, settings…"
+msgstr "Cerca app, file, impostazioni…"
+
+msgid "Clear Search"
+msgstr "Cancella ricerca"
+
+msgid "Show as List"
+msgstr "Mostra come elenco"
+
+msgid "Show as Grid"
+msgstr "Mostra come griglia"
+
+msgctxt "Keyboard hint"
+msgid "↵ open"
+msgstr "↵ apri"
+
+msgctxt "Keyboard hint"
+msgid "↑↓ move"
+msgstr "↑↓ scorri"
+
+msgctxt "Keyboard hint"
+msgid "Tab next group"
+msgstr "Tab cambia gruppo"
+
+msgctxt "Keyboard hint"
+msgid "Esc clear"
+msgstr "Esc svuota"
+
+msgid "Favorites"
+msgstr "Preferiti"
+
+msgctxt "Title of the list of folders"
+msgid "Folders"
+msgstr "Cartelle"
+
+msgid "Expand Column"
+msgstr "Espandi colonna"
+
+msgid "Collapse Column"
+msgstr "Comprimi colonna"

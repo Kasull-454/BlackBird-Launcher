@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="icon" type="String"><default>start-here-kde-symbolic</default></entry>
+    <!-- 0 = aligned with the launcher icon, 1 = bottom center of the screen -->
+    <entry name="launcherPosition" type="Int"><default>0</default></entry>
+    <entry name="popupWidth" type="Int"><default>680</default></entry>
+    <entry name="popupHeight" type="Int"><default>860</default></entry>
+
+    <!-- 0 = left, 1 = bottom -->
+    <entry name="railPosition" type="Int"><default>0</default></entry>
+    <entry name="sessionControls" type="StringList"><default>lock,suspend,logout,reboot,shutdown</default></entry>
+
+    <entry name="logoIcon" type="String"><default>distributor-logo</default></entry>
+    <!-- 0 = 52x44, 1 = 48x48 -->
+    <entry name="logoVariant" type="Int"><default>0</default></entry>
+    <entry name="logoCommand" type="String"><default>kinfocenter</default></entry>
+
+    <entry name="mostUsedCount" type="Int"><default>5</default></entry>
+    <entry name="hiddenFromMostUsed" type="StringList"><default></default></entry>
+    <!-- 0 = list, 1 = grid -->
+    <entry name="viewMode" type="Int"><default>0</default></entry>
+
+    <!-- 0 = shown, 1 = collapsed to icons, 2 = hidden -->
+    <entry name="columnMode" type="Int"><default>0</default></entry>
+    <!-- JSON list of {name, icon, url}; empty = Home, Documents, Downloads, Pictures -->
+    <entry name="folders" type="String"><default></default></entry>
+    <entry name="showPlaces" type="Bool"><default>true</default></entry>
+    <!-- JSON list of {type, name, icon, command}; empty = the five default actions -->
+    <entry name="quickActions" type="String"><default></default></entry>
+    <entry name="alignQuickActions" type="Bool"><default>true</default></entry>
+
+    <entry name="lightColorScheme" type="String"><default>BreezeLight</default></entry>
+    <entry name="darkColorScheme" type="String"><default>BreezeDark</default></entry>
+  </group>
+</kcfg>

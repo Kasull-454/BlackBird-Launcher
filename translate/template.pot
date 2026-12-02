@@ -1,0 +1,362 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 10:49+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+msgid "Custom command"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Screenshot"
+msgstr ""
+
+msgid "Do Not Disturb"
+msgstr ""
+
+msgid "Switch Theme"
+msgstr ""
+
+msgid "Clipboard"
+msgstr ""
+
+msgid "Lock"
+msgstr ""
+
+msgid "Sleep"
+msgstr ""
+
+msgid "Log Out"
+msgstr ""
+
+msgid "Restart"
+msgstr ""
+
+msgid "Shut Down"
+msgstr ""
+
+msgid "Remove from Favorites"
+msgstr ""
+
+msgid "Add to Favorites"
+msgstr ""
+
+msgid "On All Activities"
+msgstr ""
+
+msgid "On the Current Activity"
+msgstr ""
+
+msgid "Show in Favorites"
+msgstr ""
+
+msgid "General"
+msgstr ""
+
+msgid "Quick Actions"
+msgstr ""
+
+msgid "Folders"
+msgstr ""
+
+msgid "Most used"
+msgstr ""
+
+msgctxt "How the most used apps are sorted, and how many they are"
+msgid "frecency · %1"
+msgstr ""
+
+msgid "All apps · A–Z"
+msgstr ""
+
+msgid "often used"
+msgstr ""
+
+msgctxt "%1 is the path of a file"
+msgid "%1 · recently opened"
+msgstr ""
+
+msgid "Session action"
+msgstr ""
+
+msgctxt "Title of a group of search results and how many they are"
+msgid "%1 · %2"
+msgstr ""
+
+msgid "Applications"
+msgstr ""
+
+msgid "Files and folders"
+msgstr ""
+
+msgid "Settings and actions"
+msgstr ""
+
+msgid "Search results"
+msgstr ""
+
+msgctxt "@info:status"
+msgid "No matches"
+msgstr ""
+
+msgid "These are the entries at the bottom of the second column. Leave the text empty to use the standard one. Commands run with sh, so pipes and && work."
+msgstr ""
+
+msgid "There are %1 quick actions and %2 session controls: with the same number of both, every action lines up with a control."
+msgstr ""
+
+msgid "Text"
+msgstr ""
+
+msgid "Action"
+msgstr ""
+
+msgid "Command, for example: konsole -e btop"
+msgstr ""
+
+msgid "Command"
+msgstr ""
+
+msgid "Try"
+msgstr ""
+
+msgid "Runs the command now"
+msgstr ""
+
+msgid "Add Action"
+msgstr ""
+
+msgid "Restore Defaults"
+msgstr ""
+
+msgid "Line up with the session controls, when the bar is on the left"
+msgstr ""
+
+msgid "Light color scheme:"
+msgstr ""
+
+msgid "Dark color scheme:"
+msgstr ""
+
+msgid "\"Switch Theme\" goes from one to the other, and remembers the scheme in use when it leaves it. To do something else, like running Matugen, use a custom command."
+msgstr ""
+
+msgctxt "The home folder"
+msgid "Home"
+msgstr ""
+
+msgid "Documents"
+msgstr ""
+
+msgid "Downloads"
+msgstr ""
+
+msgid "Pictures"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Add Folder…"
+msgstr ""
+
+msgid "Also show the places I added to Dolphin"
+msgstr ""
+
+msgid "Panel icon:"
+msgstr ""
+
+msgid "Position and size"
+msgstr ""
+
+msgid "Open the menu:"
+msgstr ""
+
+msgid "Aligned with the launcher icon"
+msgstr ""
+
+msgid "At the bottom center of the screen"
+msgstr ""
+
+msgid "Favorites and session bar:"
+msgstr ""
+
+msgid "On the left"
+msgstr ""
+
+msgid "At the bottom"
+msgstr ""
+
+msgid "Size:"
+msgstr ""
+
+msgid "Width"
+msgstr ""
+
+msgid "Height"
+msgstr ""
+
+msgid "Logo"
+msgstr ""
+
+msgid "Logo:"
+msgstr ""
+
+msgid "Logo size:"
+msgstr ""
+
+msgid "52 × 44, as wide as the bar"
+msgstr ""
+
+msgid "48 × 48, square"
+msgstr ""
+
+msgid "Command on click:"
+msgstr ""
+
+msgid "Nothing"
+msgstr ""
+
+msgid "Contents"
+msgstr ""
+
+msgid "Most used apps:"
+msgstr ""
+
+msgctxt "No most used apps"
+msgid "None"
+msgstr ""
+
+msgid "Show again the hidden app"
+msgid_plural "Show again the %1 hidden apps"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Show apps as:"
+msgstr ""
+
+msgid "List"
+msgstr ""
+
+msgid "Grid"
+msgstr ""
+
+msgid "Folders and actions column:"
+msgstr ""
+
+msgid "Shown"
+msgstr ""
+
+msgid "Collapsed"
+msgstr ""
+
+msgid "Hidden"
+msgstr ""
+
+msgid "Session controls:"
+msgstr ""
+
+msgid "Search:"
+msgstr ""
+
+msgid "Choose What to Search…"
+msgstr ""
+
+msgid "Choose icon"
+msgstr ""
+
+msgid "Move up"
+msgstr ""
+
+msgid "Move down"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Unpin from Task Manager"
+msgstr ""
+
+msgid "Pin to Task Manager"
+msgstr ""
+
+msgid "Edit Applications…"
+msgstr ""
+
+msgid "Move Left"
+msgstr ""
+
+msgid "Move Up"
+msgstr ""
+
+msgid "Move Right"
+msgstr ""
+
+msgid "Move Down"
+msgstr ""
+
+msgid "Show in \"Most Used\""
+msgstr ""
+
+msgid "Hide from \"Most Used\""
+msgstr ""
+
+msgid "About This System"
+msgstr ""
+
+msgid "Search apps, files, settings…"
+msgstr ""
+
+msgid "Clear Search"
+msgstr ""
+
+msgid "Show as List"
+msgstr ""
+
+msgid "Show as Grid"
+msgstr ""
+
+msgctxt "Keyboard hint"
+msgid "↵ open"
+msgstr ""
+
+msgctxt "Keyboard hint"
+msgid "↑↓ move"
+msgstr ""
+
+msgctxt "Keyboard hint"
+msgid "Tab next group"
+msgstr ""
+
+msgctxt "Keyboard hint"
+msgid "Esc clear"
+msgstr ""
+
+msgid "Favorites"
+msgstr ""
+
+msgctxt "Title of the list of folders"
+msgid "Folders"
+msgstr ""
+
+msgid "Expand Column"
+msgstr ""
+
+msgid "Collapse Column"
+msgstr ""
