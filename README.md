@@ -1,5 +1,11 @@
 # BlackBird Launcher
 
+> [!WARNING]
+> **AI slop, for personal use.** Almost all of the code was written by an AI model, following my
+> directions. The launcher is made for my PC (Fedora atomic, KDE Plasma 6) and comes with no
+> guarantees: no support, no roadmap, it may change or disappear. If you use it, you do so at your
+> own risk. It is not the original project: for FairyWren App Menu's issues, go to that one, not this.
+
 A search-first application launcher for KDE Plasma 6, made for Moissanite.
 
 It starts from [FairyWren App Menu](https://gitlab.com/FreshDoctor/fairywren-app-menu) by FreshDoctor (GPL-3.0-or-later), itself based on [Tahoe Launcher](https://github.com/EliverLara/TahoeLauncher). The way its window is opened as a Plasma dialog of its own and its Kicker models come from there, and `ActionMenu.qml` and `tools.js` are its files. The custom actions follow the idea of [kMenu](https://github.com/51n7/kMenu) by 51n7 (text, icon and command); none of its code is used. License: GPL-3.0-or-later.
