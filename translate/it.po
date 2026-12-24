@@ -74,6 +74,21 @@ msgstr "frecency · %1"
 msgid "All apps · A–Z"
 msgstr "Tutte le app · A–Z"
 
+msgid "Command in a terminal"
+msgstr "Comando nel terminale"
+
+msgid "Command"
+msgstr "Comando"
+
+msgid "Type a command"
+msgstr "Scrivi un comando"
+
+msgid "Runs in a terminal, which stays open until you press Enter"
+msgstr "Si esegue in un terminale, che resta aperto finché non premi Invio"
+
+msgid "Runs without a terminal"
+msgstr "Si esegue senza terminale"
+
 msgid "often used"
 msgstr "usata spesso"
 
@@ -118,9 +133,6 @@ msgstr "Azione"
 
 msgid "Command, for example: konsole -e btop"
 msgstr "Comando, per esempio: konsole -e btop"
-
-msgid "Command"
-msgstr "Comando"
 
 msgid "Try"
 msgstr "Prova"
@@ -201,6 +213,44 @@ msgstr "Larghezza"
 msgid "Height"
 msgstr "Altezza"
 
+msgid "Appearance"
+msgstr "Aspetto"
+
+msgid "Background opacity:"
+msgstr "Opacità dello sfondo:"
+
+msgid "Background opacity"
+msgstr "Opacità dello sfondo"
+
+msgctxt "Opacity in percent"
+msgid "%1%"
+msgstr "%1%"
+
+msgid "Plasma can't blur what is behind the menu, so text may be harder to read on a busy wallpaper."
+msgstr "Plasma non può sfocare ciò che sta dietro al menu: su uno sfondo movimentato il testo può leggersi peggio."
+
+msgid "Icons on hover:"
+msgstr "Icone al passaggio del mouse:"
+
+msgctxt "No animation"
+msgid "Still"
+msgstr "Ferme"
+
+msgid "Shake"
+msgstr "Scuoti"
+
+msgid "Bounce"
+msgstr "Rimbalzo"
+
+msgid "Pop"
+msgstr "Ingrandisci"
+
+msgid "Spin"
+msgstr "Ruota"
+
+msgid "Animate the icons when the menu opens"
+msgstr "Anima le icone all'apertura del menu"
+
 msgid "Logo"
 msgstr "Logo"
 
@@ -261,6 +311,33 @@ msgstr "Nascosta"
 msgid "Session controls:"
 msgstr "Controlli di sessione:"
 
+msgid "Search"
+msgstr "Ricerca"
+
+msgid "Commands:"
+msgstr "Comandi:"
+
+msgid "Run commands from the search field"
+msgstr "Esegui comandi dal campo di ricerca"
+
+msgid "Type t: and a command to run it in a terminal, or : to run it without one."
+msgstr "Scrivi t: e un comando per eseguirlo in un terminale, oppure : per eseguirlo senza."
+
+msgid "Terminal:"
+msgstr "Terminale:"
+
+msgid "Plasma's default terminal"
+msgstr "Il terminale predefinito di Plasma"
+
+msgid "It has to run what follows -e, as Konsole does."
+msgstr "Deve eseguire ciò che segue -e, come fa Konsole."
+
+msgid "Shell:"
+msgstr "Shell:"
+
+msgid "Your login shell"
+msgstr "La tua shell di login"
+
 msgid "Search:"
 msgstr "Ricerca:"
 
@@ -278,6 +355,10 @@ msgstr "Sposta giù"
 
 msgid "Remove"
 msgstr "Rimuovi"
+
+msgctxt "Shown in the terminal after a command has finished"
+msgid "[Press Enter to close]"
+msgstr "[Premi Invio per chiudere]"
 
 msgid "Unpin from Task Manager"
 msgstr "Rimuovi dal gestore applicazioni"
@@ -322,6 +403,14 @@ msgid "Show as Grid"
 msgstr "Mostra come griglia"
 
 msgctxt "Keyboard hint"
+msgid "↵ run"
+msgstr "↵ esegui"
+
+msgctxt "Keyboard hint"
+msgid "Esc clear"
+msgstr "Esc svuota"
+
+msgctxt "Keyboard hint"
 msgid "↵ open"
 msgstr "↵ apri"
 
@@ -332,10 +421,6 @@ msgstr "↑↓ scorri"
 msgctxt "Keyboard hint"
 msgid "Tab next group"
 msgstr "Tab cambia gruppo"
-
-msgctxt "Keyboard hint"
-msgid "Esc clear"
-msgstr "Esc svuota"
 
 msgid "Favorites"
 msgstr "Preferiti"

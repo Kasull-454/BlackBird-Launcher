@@ -83,6 +83,55 @@ ConfigPage {
 
         Item {
             Kirigami.FormData.isSection: true
+            Kirigami.FormData.label: i18n("Appearance")
+        }
+
+        RowLayout {
+            Kirigami.FormData.label: i18n("Background opacity:")
+
+            QQC2.Slider {
+                id: opacitySlider
+
+                Layout.preferredWidth: Kirigami.Units.gridUnit * 12
+                from: 30
+                to: 100
+                stepSize: 5
+                value: page.cfg_backgroundOpacity ?? 100
+                onMoved: page.cfg_backgroundOpacity = value
+                Accessible.name: i18n("Background opacity")
+            }
+            QQC2.Label {
+                text: i18nc("Opacity in percent", "%1%", opacitySlider.value)
+                Layout.minimumWidth: Kirigami.Units.gridUnit * 2.5
+            }
+        }
+        QQC2.Label {
+            Layout.fillWidth: true
+            Layout.maximumWidth: Kirigami.Units.gridUnit * 22
+            visible: opacitySlider.value < 100
+            text: i18n("Plasma can't blur what is behind the menu, so text may be harder to read on a busy wallpaper.")
+            wrapMode: Text.Wrap
+            font: Kirigami.Theme.smallFont
+            opacity: 0.8
+        }
+
+        QQC2.ComboBox {
+            id: animationBox
+
+            Kirigami.FormData.label: i18n("Icons on hover:")
+            model: [i18nc("No animation", "Still"), i18n("Shake"), i18n("Bounce"), i18n("Pop"), i18n("Spin")]
+            currentIndex: page.cfg_iconAnimation ?? 1
+            onActivated: index => page.cfg_iconAnimation = index
+        }
+        QQC2.CheckBox {
+            text: i18n("Animate the icons when the menu opens")
+            enabled: animationBox.currentIndex > 0
+            checked: page.cfg_animateOnOpen === true
+            onClicked: page.cfg_animateOnOpen = checked
+        }
+
+        Item {
+            Kirigami.FormData.isSection: true
             Kirigami.FormData.label: i18n("Logo")
         }
 
@@ -157,6 +206,52 @@ ConfigPage {
                     onClicked: page.setSession(modelData.id, checked)
                 }
             }
+        }
+
+        Item {
+            Kirigami.FormData.isSection: true
+            Kirigami.FormData.label: i18n("Search")
+        }
+
+        QQC2.CheckBox {
+            id: commandsBox
+
+            Kirigami.FormData.label: i18n("Commands:")
+            text: i18n("Run commands from the search field")
+            checked: page.cfg_searchCommands !== false
+            onClicked: page.cfg_searchCommands = checked
+        }
+        QQC2.Label {
+            Layout.fillWidth: true
+            Layout.maximumWidth: Kirigami.Units.gridUnit * 22
+            text: i18n("Type t: and a command to run it in a terminal, or : to run it without one.")
+            wrapMode: Text.Wrap
+            font: Kirigami.Theme.smallFont
+            opacity: 0.8
+        }
+        QQC2.TextField {
+            Kirigami.FormData.label: i18n("Terminal:")
+            Layout.fillWidth: true
+            enabled: commandsBox.checked
+            text: page.cfg_commandTerminal || ""
+            placeholderText: i18n("Plasma's default terminal")
+            onTextEdited: page.cfg_commandTerminal = text.trim()
+        }
+        QQC2.Label {
+            Layout.fillWidth: true
+            Layout.maximumWidth: Kirigami.Units.gridUnit * 22
+            text: i18n("It has to run what follows -e, as Konsole does.")
+            wrapMode: Text.Wrap
+            font: Kirigami.Theme.smallFont
+            opacity: 0.8
+        }
+        QQC2.TextField {
+            Kirigami.FormData.label: i18n("Shell:")
+            Layout.fillWidth: true
+            enabled: commandsBox.checked
+            text: page.cfg_commandShell || ""
+            placeholderText: i18n("Your login shell")
+            onTextEdited: page.cfg_commandShell = text.trim()
         }
 
         QQC2.Button {

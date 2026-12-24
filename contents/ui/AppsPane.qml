@@ -25,6 +25,7 @@ Item {
     property bool openFirst: false
 
     readonly property var results: launcher.results
+    readonly property bool scrolling: list.moving
 
     function roleOf(model, name) {
         return model.KItemModels.KRoleNames.role(name);
@@ -49,6 +50,22 @@ Item {
             title: i18n("All apps · A–Z"),
             style: style, columns: columns,
             items: launcher.apps
+        }];
+    }
+
+    function commandGroups(command) {
+        const terminal = command.mode === "terminal";
+        return [{
+            title: terminal ? i18n("Command in a terminal") : i18n("Command"),
+            style: "result", columns: 1,
+            items: [{
+                uid: "command", source: "command", mode: command.mode, command: command.command,
+                title: command.command || i18n("Type a command"),
+                subtitle: terminal ? i18n("Runs in a terminal, which stays open until you press Enter")
+                    : i18n("Runs without a terminal"),
+                icon: terminal ? "utilities-terminal" : "system-run",
+                appId: "", favoriteId: "", badge: ""
+            }]
         }];
     }
 
@@ -119,7 +136,8 @@ Item {
         const top = list.contentY - list.originY;
         const sameView = query === shownQuery;
 
-        const next = Logic.layout(searching ? searchGroups() : browseGroups());
+        const next = Logic.layout(menu.command ? commandGroups(menu.command)
+            : searching ? searchGroups() : browseGroups());
         const kept = keep ? next.items.findIndex(item => item.uid === keep) : -1;
         // Never let `current` and `items` disagree
         current = -1;
@@ -372,7 +390,7 @@ Item {
     PlasmaExtras.PlaceholderMessage {
         anchors.centerIn: parent
         width: parent.width - 4 * Metrics.padding
-        visible: pane.searching && pane.items.length === 0 && !pane.results.querying && !rebuildTimer.running
+        visible: pane.searching && !menu.command && pane.items.length === 0 && !pane.results.querying && !rebuildTimer.running
         iconName: "edit-none"
         text: i18nc("@info:status", "No matches")
     }

@@ -201,3 +201,41 @@ function detached(command, delay) {
         + 'else exec sh -c "$1"; fi';
     return "setsid -f sh -c " + shellQuote(script) + " sh " + shellQuote(command) + " </dev/null >/dev/null 2>&1";
 }
+
+// --- Commands typed in the search field ----------------------------------
+// "t:htop" runs htop in a terminal, ":foo" runs foo without one, as in
+// AppGrid. Returns null for any other text.
+function parseCommand(text) {
+    const typed = String(text || "").replace(/^\s+/, "");
+    if (typed.startsWith("t:")) {
+        return { mode: "terminal", command: typed.substring(2).trim() };
+    }
+    if (typed.startsWith(":")) {
+        return { mode: "run", command: typed.substring(1).trim() };
+    }
+    return null;
+}
+
+// The shell a typed command runs in: the one chosen, or the user's own.
+function commandShell(shell) {
+    return shell ? shellQuote(shell) : '"${SHELL:-/bin/sh}"';
+}
+
+// Runs `command` in a terminal that stays open until Enter is pressed.
+// `terminal` is a command line ("konsole", "ghostty --flag"); empty is the
+// default terminal of Plasma, and Konsole when there is none. Like
+// KTerminalLauncherJob, it is given `-e` and the program to run.
+function inTerminal(terminal, shell, command, prompt) {
+    const inner = commandShell(shell) + " -c " + shellQuote(command)
+        + '; printf "\\n%s " ' + shellQuote(prompt) + "; read -r _ || :";
+    const term = terminal ? shellQuote(terminal)
+        : '"$(kreadconfig6 --group General --key TerminalApplication 2>/dev/null)"';
+    // eval, because the terminal is a command line; the program is in $C
+    // and is expanded only once, so nothing in it is read as shell syntax
+    return "C=" + shellQuote(inner) + "; T=" + term + '; [ -n "$T" ] || T=konsole; '
+        + "eval \"exec $T\"' -e sh -c \"$C\"'";
+}
+
+function withoutTerminal(shell, command) {
+    return commandShell(shell) + " -c " + shellQuote(command);
+}

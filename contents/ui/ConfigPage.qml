@@ -49,4 +49,16 @@ KCM.SimpleKCM {
     property var cfg_lightColorSchemeDefault
     property var cfg_darkColorScheme
     property var cfg_darkColorSchemeDefault
+    property var cfg_backgroundOpacity
+    property var cfg_backgroundOpacityDefault
+    property var cfg_iconAnimation
+    property var cfg_iconAnimationDefault
+    property var cfg_animateOnOpen
+    property var cfg_animateOnOpenDefault
+    property var cfg_searchCommands
+    property var cfg_searchCommandsDefault
+    property var cfg_commandTerminal
+    property var cfg_commandTerminalDefault
+    property var cfg_commandShell
+    property var cfg_commandShellDefault
 }

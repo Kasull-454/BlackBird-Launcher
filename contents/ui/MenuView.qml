@@ -4,6 +4,7 @@ import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PC3
 import org.kde.plasma.plasmoid
 import "../code/color.js" as ColorTools
+import "../code/logic.js" as Logic
 import "../code/tools.js" as Tools
 import "lib"
 
@@ -11,9 +12,15 @@ FocusScope {
     id: menu
 
     signal closeRequested()
+    // Every app icon on screen plays its animation once (on open)
+    signal iconsAnimationRequested()
+
+    readonly property bool scrolling: pane.scrolling
 
     readonly property string query: searchField.text
     readonly property bool searching: query.trim().length > 0
+    // "t:htop" or ":kate": run, not searched
+    readonly property var command: Plasmoid.configuration.searchCommands !== false ? Logic.parseCommand(query) : null
     readonly property bool bottomRail: Plasmoid.configuration.railPosition === 1
     readonly property int columnMode: Plasmoid.configuration.columnMode
 
@@ -27,6 +34,8 @@ FocusScope {
     readonly property color mutedText: ColorTools.muted(Kirigami.Theme.textColor, backgroundColor,
         [backgroundColor, selectionColor, railColor, fieldColor])
     readonly property color fieldColor: Qt.darker(backgroundColor, dark ? 1.28 : 1.03)
+    // The background's opacity (the setting). Text, icons and the selection stay opaque.
+    readonly property real surfaceOpacity: Math.max(0.3, Math.min(1, (Plasmoid.configuration.backgroundOpacity ?? 100) / 100))
 
     property bool dragging: false
     property var dragInfo: ({})
@@ -35,6 +44,20 @@ FocusScope {
     Kirigami.Theme.colorSet: Kirigami.Theme.Window
 
     focus: true
+
+    function opened() {
+        if (Plasmoid.configuration.animateOnOpen) {
+            openAnimationTimer.restart();
+        }
+    }
+
+    // Once the window is on screen and the rows are there
+    Timer {
+        id: openAnimationTimer
+
+        interval: 120
+        onTriggered: menu.iconsAnimationRequested()
+    }
 
     function reset() {
         cancelDrag();
@@ -299,7 +322,7 @@ FocusScope {
         anchors.fill: parent
         anchors.margins: Metrics.outerMargin
         radius: Metrics.popupRadius
-        color: menu.backgroundColor
+        color: Qt.alpha(menu.backgroundColor, menu.surfaceOpacity)
         border.width: 1
         border.color: menu.separatorColor
         shadow.size: Metrics.outerMargin
@@ -376,13 +399,13 @@ FocusScope {
             Keys.onPressed: event => menu.handleKey(event)
             onTextChanged: {
                 pane.openFirst = false;
-                launcher.results.queryString = menu.searching ? text : "";
+                launcher.results.queryString = menu.searching && !menu.command ? text : "";
                 pane.scheduleRebuild();
             }
 
             background: Rectangle {
                 radius: Metrics.controlRadius
-                color: menu.fieldColor
+                color: Qt.alpha(menu.fieldColor, menu.surfaceOpacity)
                 border.width: 1.5
                 border.color: searchField.activeFocus ? Kirigami.Theme.highlightColor : menu.separatorColor
             }
@@ -529,7 +552,10 @@ FocusScope {
                     spacing: Metrics.px(16)
 
                     Repeater {
-                        model: [
+                        model: menu.command ? [
+                            i18nc("Keyboard hint", "↵ run"),
+                            i18nc("Keyboard hint", "Esc clear")
+                        ] : [
                             i18nc("Keyboard hint", "↵ open"),
                             i18nc("Keyboard hint", "↑↓ move"),
                             i18nc("Keyboard hint", "Tab next group"),

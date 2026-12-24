@@ -54,6 +54,7 @@ PlasmaCore.Dialog {
         applyGeometry();
         requestActivate();
         view.forceActiveFocus();
+        view.opened();
     }
 
     function close() {

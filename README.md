@@ -8,18 +8,21 @@
 
 A search-first application launcher for KDE Plasma 6, made for Moissanite.
 
-It starts from [FairyWren App Menu](https://gitlab.com/FreshDoctor/fairywren-app-menu) by FreshDoctor (GPL-3.0-or-later), itself based on [Tahoe Launcher](https://github.com/EliverLara/TahoeLauncher). The way its window is opened as a Plasma dialog of its own and its Kicker models come from there, and `ActionMenu.qml` and `tools.js` are its files. The custom actions follow the idea of [kMenu](https://github.com/51n7/kMenu) by 51n7 (text, icon and command); none of its code is used. License: GPL-3.0-or-later.
+It starts from [FairyWren App Menu](https://gitlab.com/FreshDoctor/fairywren-app-menu) by FreshDoctor (GPL-3.0-or-later), itself based on [Tahoe Launcher](https://github.com/EliverLara/TahoeLauncher). The way its window is opened as a Plasma dialog of its own and its Kicker models come from there, and `ActionMenu.qml` and `tools.js` are its files. The search commands and the icon movements come from [AppGrid](https://github.com/xarbit/plasma6-applet-appgrid) by xarbit (GPL-2.0-or-later). The custom actions follow the idea of [kMenu](https://github.com/51n7/kMenu) by 51n7 (text, icon and command); none of its code is used. License: GPL-3.0-or-later.
 
 ## Features
 
 - **Search** (KRunner, through Milou) in groups: applications, files and folders, settings and actions, then the other runners. Apps that match by name come first, then those that match by keyword; the most used win ties. If any app matches by name, keyword-only matches just fill the group up to 5.
 - **Favorites** shared with the other launchers: drag to reorder, or drag an app onto them. The context menu does the same.
-- **Most used apps**, by frecency, without the favorites.
+- **Most used apps**, by frecency, without the favorites: from none to 10, in the settings.
 - **Pin to Task Manager** from an app's context menu, and unpin from there too. It works with any task manager in the same panel that takes launchers (Plasma's own, Fancy Tasks NG and the like), not just the ones Kicker knows.
 - **Folders**: your own list, plus the places you added to Dolphin.
 - **Quick actions**: any number, each with its text, icon and action (a built-in one or any command), in line with the session controls.
 - **Favorites and session bar** on the left or at the bottom.
 - **Position**: aligned with the launcher icon, or at the bottom center of the screen.
+- **Commands** in the search field, as in [AppGrid](https://github.com/xarbit/plasma6-applet-appgrid): `t:htop` runs htop in a terminal that stays open until Enter, `:kate notes.txt` runs a command without one. The terminal has to take `-e` as Konsole does; the default is Plasma's own, and another one can be set.
+- **Background opacity**, from 30% to 100%. Plasma doesn't blur what is behind the menu, so on a busy wallpaper less opacity means text that is harder to read.
+- **Icons that move** when the pointer reaches them, in the list and in the grid: shake, bounce, pop or spin, and optionally all together when the menu opens. The idea and the movements come from AppGrid. None of them runs with Plasma's animations turned off.
 - All colors come from the color scheme and change with it. Secondary text is kept at 4.5:1 or more, as far as the scheme's own text color allows.
 
 ## Install

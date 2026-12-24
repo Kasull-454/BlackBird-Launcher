@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Templates as T
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PC3
+import org.kde.plasma.plasmoid
 import "lib"
 
 // An app or a search result, as a row or as a cell of the grid.
@@ -18,6 +19,12 @@ T.ItemDelegate {
     readonly property int iconSize: grid ? Metrics.px(48) : small ? Metrics.px(20) : style === "result" ? Metrics.px(36) : Metrics.px(34)
 
     hoverEnabled: true
+    // The icon moves when the pointer arrives, not when the list scrolls under it
+    onHoveredChanged: {
+        if (hovered && !menu.dragging && !menu.scrolling) {
+            motion.play();
+        }
+    }
     // The keyboard selection moves with the search field focused, like in a combo box
     focusPolicy: Qt.NoFocus
     text: info.title
@@ -49,6 +56,21 @@ T.ItemDelegate {
             roundToIconSize: false
             source: delegate.info.icon
             fallback: "application-x-executable"
+        }
+
+        IconMotion {
+            id: motion
+
+            target: icon
+            kind: Plasmoid.configuration.iconAnimation ?? 1
+        }
+
+        Connections {
+            target: menu
+
+            function onIconsAnimationRequested() {
+                motion.play();
+            }
         }
 
         Column {

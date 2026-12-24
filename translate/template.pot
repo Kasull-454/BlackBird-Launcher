@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 10:49+0100\n"
+"POT-Creation-Date: 2026-12-02 10:52+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -85,6 +85,21 @@ msgstr ""
 msgid "All apps · A–Z"
 msgstr ""
 
+msgid "Command in a terminal"
+msgstr ""
+
+msgid "Command"
+msgstr ""
+
+msgid "Type a command"
+msgstr ""
+
+msgid "Runs in a terminal, which stays open until you press Enter"
+msgstr ""
+
+msgid "Runs without a terminal"
+msgstr ""
+
 msgid "often used"
 msgstr ""
 
@@ -128,9 +143,6 @@ msgid "Action"
 msgstr ""
 
 msgid "Command, for example: konsole -e btop"
-msgstr ""
-
-msgid "Command"
 msgstr ""
 
 msgid "Try"
@@ -212,6 +224,45 @@ msgstr ""
 msgid "Height"
 msgstr ""
 
+msgid "Appearance"
+msgstr ""
+
+msgid "Background opacity:"
+msgstr ""
+
+msgid "Background opacity"
+msgstr ""
+
+#, javascript-format
+msgctxt "Opacity in percent"
+msgid "%1%"
+msgstr ""
+
+msgid "Plasma can't blur what is behind the menu, so text may be harder to read on a busy wallpaper."
+msgstr ""
+
+msgid "Icons on hover:"
+msgstr ""
+
+msgctxt "No animation"
+msgid "Still"
+msgstr ""
+
+msgid "Shake"
+msgstr ""
+
+msgid "Bounce"
+msgstr ""
+
+msgid "Pop"
+msgstr ""
+
+msgid "Spin"
+msgstr ""
+
+msgid "Animate the icons when the menu opens"
+msgstr ""
+
 msgid "Logo"
 msgstr ""
 
@@ -272,6 +323,33 @@ msgstr ""
 msgid "Session controls:"
 msgstr ""
 
+msgid "Search"
+msgstr ""
+
+msgid "Commands:"
+msgstr ""
+
+msgid "Run commands from the search field"
+msgstr ""
+
+msgid "Type t: and a command to run it in a terminal, or : to run it without one."
+msgstr ""
+
+msgid "Terminal:"
+msgstr ""
+
+msgid "Plasma's default terminal"
+msgstr ""
+
+msgid "It has to run what follows -e, as Konsole does."
+msgstr ""
+
+msgid "Shell:"
+msgstr ""
+
+msgid "Your login shell"
+msgstr ""
+
 msgid "Search:"
 msgstr ""
 
@@ -288,6 +366,10 @@ msgid "Move down"
 msgstr ""
 
 msgid "Remove"
+msgstr ""
+
+msgctxt "Shown in the terminal after a command has finished"
+msgid "[Press Enter to close]"
 msgstr ""
 
 msgid "Unpin from Task Manager"
@@ -333,6 +415,14 @@ msgid "Show as Grid"
 msgstr ""
 
 msgctxt "Keyboard hint"
+msgid "↵ run"
+msgstr ""
+
+msgctxt "Keyboard hint"
+msgid "Esc clear"
+msgstr ""
+
+msgctxt "Keyboard hint"
 msgid "↵ open"
 msgstr ""
 
@@ -342,10 +432,6 @@ msgstr ""
 
 msgctxt "Keyboard hint"
 msgid "Tab next group"
-msgstr ""
-
-msgctxt "Keyboard hint"
-msgid "Esc clear"
 msgstr ""
 
 msgid "Favorites"

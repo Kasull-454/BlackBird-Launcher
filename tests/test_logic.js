@@ -137,4 +137,29 @@ test("commands get to the shell as they were typed", () => {
     fs.unlinkSync(file);
 });
 
+test("t: and : are commands, everything else a search", () => {
+    assert.deepStrictEqual(L.parseCommand("t: htop "), { mode: "terminal", command: "htop" });
+    assert.deepStrictEqual(L.parseCommand("  :kate a.txt"), { mode: "run", command: "kate a.txt" });
+    assert.deepStrictEqual(L.parseCommand("t:"), { mode: "terminal", command: "" });
+    assert.strictEqual(L.parseCommand("ark"), null);
+    assert.strictEqual(L.parseCommand("type: x"), null);
+});
+
+test("a command reaches the terminal as it was typed", () => {
+    const os = require("os");
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "blackbird-term-"));
+    // A terminal that takes -e like Konsole, and records what it was given
+    const term = path.join(dir, "my term");
+    fs.writeFileSync(term, '#!/bin/sh\n[ "$1" = "--flag" ] && shift\n[ "$1" = "-e" ] || exit 9\nshift\n"$@" < /dev/null > "$(dirname "$0")/screen"\n');
+    fs.chmodSync(term, 0o755);
+    const out = path.join(dir, "out");
+    const tricky = `printf '%s' "it's $((1+1)) \\\\ ok" > '${out}'`;
+    execFileSync("sh", ["-c", L.inTerminal(L.shellQuote(term) + " --flag", "/bin/sh", tricky, "[Premi Invio]")]);
+    assert.strictEqual(fs.readFileSync(out, "utf8"), execFileSync("sh", ["-c", tricky.replace(/ > .*/, "")], { encoding: "utf8" }));
+    assert.strictEqual(fs.readFileSync(path.join(dir, "screen"), "utf8"), "\n[Premi Invio] ");
+    execFileSync("sh", ["-c", L.withoutTerminal("", `echo ran > '${out}'`)]);
+    assert.strictEqual(fs.readFileSync(out, "utf8"), "ran\n");
+    fs.rmSync(dir, { recursive: true });
+});
+
 console.log(count + " tests passed");

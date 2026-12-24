@@ -258,6 +258,9 @@ PlasmoidItem {
 
     // Both return whether the menu should close
     function openItem(info) {
+        if (info.source === "command") {
+            return runTyped(info.mode, info.command);
+        }
         if (info.source === "results") {
             const row = resultRow(info);
             return row >= 0 && resultsModel.run(resultsModel.index(row, 0));
@@ -267,6 +270,19 @@ PlasmoidItem {
             return false;
         }
         appsModel.trigger(row, "", null);
+        return true;
+    }
+
+    // A command typed after t: or : in the search field
+    function runTyped(mode, command) {
+        if (!command) {
+            return false;
+        }
+        const shell = Plasmoid.configuration.commandShell;
+        commands.run(mode === "terminal"
+            ? Logic.inTerminal(Plasmoid.configuration.commandTerminal, shell, command,
+                i18nc("Shown in the terminal after a command has finished", "[Press Enter to close]"))
+            : Logic.withoutTerminal(shell, command));
         return true;
     }
 

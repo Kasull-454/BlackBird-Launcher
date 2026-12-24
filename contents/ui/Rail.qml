@@ -14,7 +14,7 @@ Rectangle {
     readonly property int step: Metrics.rowHeight + Metrics.rowSpacing
     readonly property var favorites: launcher.favorites
 
-    color: menu.railColor
+    color: Qt.alpha(menu.railColor, menu.surfaceOpacity)
     radius: Metrics.railRadius
 
     // The buttons in keyboard order
