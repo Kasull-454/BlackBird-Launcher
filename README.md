@@ -21,17 +21,31 @@ It starts from [FairyWren App Menu](https://gitlab.com/FreshDoctor/fairywren-app
 - **Favorites and session bar** on the left or at the bottom.
 - **Position**: aligned with the launcher icon, or at the bottom center of the screen.
 - **Commands** in the search field, as in [AppGrid](https://github.com/xarbit/plasma6-applet-appgrid): `t:htop` runs htop in a terminal that stays open until Enter, `:kate notes.txt` runs a command without one. The terminal has to take `-e` as Konsole does; the default is Plasma's own, and another one can be set.
-- **Background opacity**, from 30% to 100%. Plasma doesn't blur what is behind the menu, so on a busy wallpaper less opacity means text that is harder to read.
+- **Background opacity**, from 30% to 100%, with what is behind the menu blurred by KWin. The blur needs the small QML plugin in `plugin/`, which comes with the package; installed with kpackagetool6 alone, the menu is the same but unblurred.
 - **Icons that move** when the pointer reaches them, in the list and in the grid: shake, bounce, pop or spin, and optionally all together when the menu opens. The idea and the movements come from AppGrid. None of them runs with Plasma's animations turned off.
 - All colors come from the color scheme and change with it. Secondary text is kept at 4.5:1 or more, as far as the scheme's own text color allows.
 
 ## Install
 
+**With the plugin** (for the blur), as a package. `packaging/blackbird-launcher.spec` builds the RPM (for COPR too), or by hand:
+
+```bash
+cmake -B build -DCMAKE_INSTALL_PREFIX=/usr
+```
+
+```bash
+cmake --build build && sudo cmake --install build
+```
+
+It needs CMake, extra-cmake-modules, a C++ compiler and the development files of Qt 6 (Gui, Qml) and KWindowSystem. On Fedora atomic, build in a toolbox and layer the RPM.
+
+**Without it**, QML only:
+
 ```bash
 kpackagetool6 -t Plasma/Applet -i BlackBird-Launcher
 ```
 
-To update, use `-u` instead of `-i`, then restart Plasma (it caches QML): `systemctl --user restart plasma-plasmashell`.
+To update, use `-u` instead of `-i`. After either one, restart Plasma (it caches QML): `systemctl --user restart plasma-plasmashell`. A copy installed with kpackagetool6 (in `~/.local`) comes before the package's.
 
 Then right-click the launcher in the panel → **Show Alternatives…** → **BlackBird Launcher**.
 
@@ -64,4 +78,4 @@ node tests/test_logic.js
 sh translate/build.sh
 ```
 
-Sizes are only in `contents/ui/lib/Metrics.qml`. A new key in `contents/config/main.xml` also has to be added to `contents/ui/ConfigPage.qml`.
+The plugin is only `BlurBehind` (`plugin/blurbehind.cpp`); the menu creates it only if it is installed. Sizes are only in `contents/ui/lib/Metrics.qml`. A new key in `contents/config/main.xml` also has to be added to `contents/ui/ConfigPage.qml`.

@@ -84,6 +84,23 @@ PlasmaCore.Dialog {
     onWidthChanged: if (visible) Qt.callLater(applyGeometry)
     onHeightChanged: if (visible) Qt.callLater(applyGeometry)
 
+    // The blur behind the panel comes from the plugin, when it's installed:
+    // without it (kpackagetool6 alone) the menu is the same, unblurred.
+    property QtObject blur: null
+
+    Component.onCompleted: {
+        try {
+            blur = Qt.createQmlObject("import org.moissanite.blackbird.private\nBlurBehind {}", window, "BlurBehind");
+        } catch (error) {
+            return;
+        }
+        blur.window = window;
+        blur.enabled = Qt.binding(() => view.surfaceOpacity < 1 && Plasmoid.configuration.backgroundBlur !== false);
+        blur.rect = Qt.binding(() => Qt.rect(Metrics.outerMargin, Metrics.outerMargin,
+            window.width - 2 * Metrics.outerMargin, window.height - 2 * Metrics.outerMargin));
+        blur.radius = Qt.binding(() => Metrics.popupRadius);
+    }
+
     mainItem: MenuView {
         id: view
 

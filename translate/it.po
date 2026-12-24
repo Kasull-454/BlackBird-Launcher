@@ -226,8 +226,11 @@ msgctxt "Opacity in percent"
 msgid "%1%"
 msgstr "%1%"
 
-msgid "Plasma can't blur what is behind the menu, so text may be harder to read on a busy wallpaper."
-msgstr "Plasma non può sfocare ciò che sta dietro al menu: su uno sfondo movimentato il testo può leggersi peggio."
+msgid "Blur what is behind the menu"
+msgstr "Sfoca ciò che sta dietro al menu"
+
+msgid "The blur needs the launcher's plugin, which comes with its package but not with kpackagetool6. Without it, text may be harder to read on a busy wallpaper."
+msgstr "La sfocatura richiede il plugin del lanciatore, che arriva con il suo pacchetto ma non con kpackagetool6. Senza, su uno sfondo movimentato il testo può leggersi peggio."
 
 msgid "Icons on hover:"
 msgstr "Icone al passaggio del mouse:"

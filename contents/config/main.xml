@@ -35,6 +35,8 @@
 
     <!-- Of the menu's background, in percent (30-100) -->
     <entry name="backgroundOpacity" type="Int"><default>100</default></entry>
+    <!-- Blur behind a translucent background; it needs the plugin -->
+    <entry name="backgroundBlur" type="Bool"><default>true</default></entry>
     <!-- On hover: 0 = none, 1 = shake, 2 = bounce, 3 = pop, 4 = spin -->
     <entry name="iconAnimation" type="Int"><default>1</default></entry>
     <entry name="animateOnOpen" type="Bool"><default>false</default></entry>

@@ -51,6 +51,8 @@ KCM.SimpleKCM {
     property var cfg_darkColorSchemeDefault
     property var cfg_backgroundOpacity
     property var cfg_backgroundOpacityDefault
+    property var cfg_backgroundBlur
+    property var cfg_backgroundBlurDefault
     property var cfg_iconAnimation
     property var cfg_iconAnimationDefault
     property var cfg_animateOnOpen

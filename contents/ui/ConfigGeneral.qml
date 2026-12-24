@@ -8,6 +8,16 @@ import "../code/defaults.js" as Defaults
 ConfigPage {
     id: page
 
+    // Whether the plugin that blurs behind the menu is installed
+    readonly property bool canBlur: {
+        try {
+            Qt.createQmlObject("import org.moissanite.blackbird.private\nBlurBehind {}", page, "BlurProbe").destroy();
+            return true;
+        } catch (error) {
+            return false;
+        }
+    }
+
     function setSession(id, shown) {
         const current = Array.from(page.cfg_sessionControls || []);
         page.cfg_sessionControls = Defaults.sessionControls(i18n).map(control => control.id)
@@ -105,11 +115,17 @@ ConfigPage {
                 Layout.minimumWidth: Kirigami.Units.gridUnit * 2.5
             }
         }
+        QQC2.CheckBox {
+            text: i18n("Blur what is behind the menu")
+            enabled: page.canBlur && opacitySlider.value < 100
+            checked: page.canBlur && page.cfg_backgroundBlur !== false
+            onClicked: page.cfg_backgroundBlur = checked
+        }
         QQC2.Label {
             Layout.fillWidth: true
             Layout.maximumWidth: Kirigami.Units.gridUnit * 22
-            visible: opacitySlider.value < 100
-            text: i18n("Plasma can't blur what is behind the menu, so text may be harder to read on a busy wallpaper.")
+            visible: !page.canBlur && opacitySlider.value < 100
+            text: i18n("The blur needs the launcher's plugin, which comes with its package but not with kpackagetool6. Without it, text may be harder to read on a busy wallpaper.")
             wrapMode: Text.Wrap
             font: Kirigami.Theme.smallFont
             opacity: 0.8
